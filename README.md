@@ -100,18 +100,11 @@ Las actualizaciones **no** se hacen desde la UI: `disable_update_check` está
 forzado en el entrypoint para evitar que el self-updater escriba en la capa
 efímera (y la actualización se pierda al recrear el container).
 
-## Publicar una versión
+## Publicar
 
-Desde GitHub Actions, ejecutar `seanime-image` con el tag de upstream (sin la
-`v`). El workflow:
-
-1. clona `5rahim/seanime` en el tag indicado;
-2. construye el `Dockerfile` de este repo con `seed/` como contexto adicional;
-3. hace un smoke test del servidor;
-4. publica `3.10.4`, `sha-<sha>` y `latest` en GHCR.
-
-Para arm64, ejecutar `seanime-image-arm64`; publica tags `arm64-<version>` y
-`arm64-sha-<sha>`.
+La imagen se construye en GitHub Actions a partir del tag de upstream. El
+procedimiento, las reglas de los tags y los chequeos previos están en
+[`docs/maintainer.md`](docs/maintainer.md).
 
 ## Backup
 
