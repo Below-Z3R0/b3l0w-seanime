@@ -5,3 +5,6 @@
 
 # Local-only overrides (bind mounts of host paths)
 docker-compose.override.yml
+
+# Recipe de verificación local (la usa hermes verify)
+.hermes/

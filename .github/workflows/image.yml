@@ -47,38 +47,13 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
 
       - name: Smoke test
-        run: |
-          set -euo pipefail
-          tmp="$(mktemp -d)"
-          mkdir -p "$tmp/data" "$tmp/anime" "$tmp/downloads"
-          chown -R 1000:1000 "$tmp" 2>/dev/null || sudo chown -R 1000:1000 "$tmp"
-          docker run -d --name seanime-ci \
-            -p 43211:43211 \
-            -v "$tmp/data:/data" \
-            -v "$tmp/anime:/anime" \
-            -v "$tmp/downloads:/downloads" \
-            -e TZ=UTC \
-            -e SEANIME_SERVER_HOST=0.0.0.0 \
-            -e SEANIME_SERVER_PORT=43211 \
-            seanime:ci
-          for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:43211/api/v1/status >/dev/null 2>&1; then
-              break
-            fi
-            sleep 2
-          done
-          curl -fsS http://127.0.0.1:43211/api/v1/status >/dev/null
-          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:43211/)" = "200"
-          docker exec seanime-ci test -f /data/.seeded
-          docker exec seanime-ci test -f /data/seanime.db
-          docker rm -f seanime-ci
-          sudo rm -rf "$tmp"
+        run: bash scripts/smoke-test.sh seanime:ci
 
       - name: Diagnostics on failure
         if: failure()
         run: |
           docker ps -a || true
-          docker logs seanime-ci 2>&1 | tail -100 || true
+          docker logs seanime-smoke 2>&1 | tail -100 || true
 
       - uses: docker/login-action@9780b0c442fbb1117ed29e0efdff1e18412f7567 # v3.3.0
         with:

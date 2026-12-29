@@ -23,8 +23,10 @@ El seed está saneado: sin cuentas, sin credenciales de debrid, sin biblioteca.
 | `Dockerfile` | imagen multi-stage: web → Go → Alpine |
 | `compose.yaml` | uso final: baja la imagen publicada de GHCR |
 | `seed/` | DB, configuración y extensiones que se siembran la primera vez |
+| `scripts/smoke-test.sh` | levanta la imagen y verifica API, seed y bloqueo de updates |
 | `.github/workflows/image.yml` | build amd64, smoke test y push a GHCR |
 | `.github/workflows/image-arm64.yml` | build nativo arm64 |
+| `.github/workflows/manifest.yml` | une amd64 y arm64 bajo un tag |
 
 No hay compose de build local. La imagen se construye en GitHub Actions usando el
 source oficial de Seanime como contexto; el Dockerfile vive en este repo.
@@ -105,6 +107,17 @@ efímera (y la actualización se pierda al recrear el container).
 La imagen se construye en GitHub Actions a partir del tag de upstream. El
 procedimiento, las reglas de los tags y los chequeos previos están en
 [`docs/maintainer.md`](docs/maintainer.md).
+
+## Verificar
+
+```bash
+bash scripts/smoke-test.sh          # la imagen que resuelve el compose
+bash scripts/smoke-test.sh 3.10.6   # un tag de GHCR
+```
+
+Levanta un container aparte, con directorios temporales, y comprueba que la
+API responde, que el seed se copió y que las actualizaciones están
+bloqueadas. No toca el servicio en marcha.
 
 ## Backup
 

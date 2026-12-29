@@ -43,6 +43,13 @@ al índice multi-arquitectura.
 5. Actualizar el tag por defecto de `compose.yaml`, `.env.example` y los
    tres workflows (`image.yml`, `image-arm64.yml`, `manifest.yml`).
 
+El smoke test es `scripts/smoke-test.sh`, el mismo que corre el workflow
+`seanime-image` y el que se puede correr local:
+
+```bash
+bash scripts/smoke-test.sh 3.10.6
+```
+
 ## Orden de publicación
 
 ```text
