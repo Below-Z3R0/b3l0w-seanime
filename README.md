@@ -33,7 +33,7 @@ source oficial de Seanime como contexto; el Dockerfile vive en este repo.
 
 ```bash
 mkdir -p ~/Services/seanime/{data,anime,downloads}
-export SEANIME_VERSION=3.10.4
+export IMAGE=3.10.6
 docker compose pull
 docker compose up -d
 docker compose ps
@@ -49,11 +49,11 @@ Tags publicados en GHCR:
 
 | Tag | Uso |
 |---|---|
-| `3.10.4` | versión fija; es el contrato para el usuario final |
+| `3.10.6` | versión fija; es el contrato para el usuario final |
 | `latest` | alias de la última versión probada |
 | `sha-<commit>` | trazabilidad exacta del build |
 
-`latest` y `3.10.4` apuntan al mismo digest en la publicación actual.
+`latest` y `3.10.6` apuntan al mismo digest en la publicación actual.
 
 ## Volúmenes
 
@@ -87,11 +87,11 @@ sqlite3 seed/seanime.db "UPDATE settings SET default_player = 'native';"
 
 ## Actualizar
 
-El workflow publica tags por versión y por SHA. Para actualizar, cambiá la versión
+El workflow publica tags por versión y por SHA. Para actualizar, cambiá el tag
 en `.env` y bajá la imagen:
 
 ```bash
-export SEANIME_VERSION=3.11.0
+export IMAGE=3.10.6
 docker compose pull
 docker compose up -d
 ```
